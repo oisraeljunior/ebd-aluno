@@ -1,0 +1,734 @@
+/* ==========================================================================
+   EBD ALUNO - ESTILO ESTRUTURADO PREMIUM PARA LEITURA (ESTÁTICO)
+   ========================================================================== */
+
+/* 1. VARIÁVEIS DE DESIGN (DESIGN TOKENS) */
+:root {
+    --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Merriweather', Georgia, serif;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* TEMA CLARO (Padrão para visualização diurna na igreja) */
+[data-theme="light"] {
+    --bg-primary: #f5f5f4;       /* Warm Stone 100 */
+    --bg-secondary: #ffffff;     /* White */
+    --bg-tertiary: #fbfbfb;      /* Very Light grey */
+    --bg-accent: #fef3c7;        /* Amber 100 */
+    
+    --text-primary: #1c1917;     /* Stone 900 */
+    --text-secondary: #44403c;   /* Stone 700 */
+    --text-muted: #87807b;       /* Stone 400 */
+    
+    --border-color: #e7e5e4;     /* Stone 200 */
+    
+    --color-gold: #b45309;       /* Amber 700 */
+    --color-gold-bg: #fef3c7;    /* Amber 100 */
+    
+    --color-teal: #0f766e;       /* Teal 700 */
+    --color-teal-bg: #ccfbf1;    /* Teal 100 */
+    
+    --color-danger: #b91c1c;     /* Red 700 */
+    --color-danger-bg: #fee2e2;  /* Red 100 */
+    
+    --color-success: #166534;    /* Green 800 */
+    --color-success-bg: #dcfce7; /* Green 100 */
+    
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    --line-color: rgba(28, 25, 23, 0.08); /* Linhas de caderno claro */
+}
+
+/* TEMA ESCURO */
+[data-theme="dark"] {
+    --bg-primary: #0f172a;       /* Slate 900 */
+    --bg-secondary: #1e293b;     /* Slate 800 */
+    --bg-tertiary: #334155;      /* Slate 700 */
+    --bg-accent: #1e1b4b;        /* Indigo escuro */
+    
+    --text-primary: #f8fafc;     /* Slate 50 */
+    --text-secondary: #cbd5e1;   /* Slate 300 */
+    --text-muted: #64748b;       /* Slate 500 */
+    
+    --border-color: #334155;     /* Slate 700 */
+    
+    --color-gold: #fbbf24;       /* Amber 400 */
+    --color-gold-bg: rgba(251, 191, 36, 0.1);
+    
+    --color-teal: #2dd4bf;       /* Teal 400 */
+    --color-teal-bg: rgba(45, 212, 191, 0.1);
+    
+    --color-danger: #f87171;     /* Red 400 */
+    --color-danger-bg: rgba(248, 113, 113, 0.1);
+    
+    --color-success: #4ade80;    /* Green 400 */
+    --color-success-bg: rgba(74, 222, 128, 0.1);
+    
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    --line-color: rgba(248, 250, 252, 0.08); /* Linhas de caderno escuro */
+}
+
+/* 2. CONFIGURAÇÕES BÁSICAS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+/* 3. BARRA DO TOPO (APP BAR) */
+.app-bar {
+    height: 60px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    flex-shrink: 0;
+}
+
+.app-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-tag {
+    background-color: var(--color-gold);
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+}
+
+.app-title h1 {
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast);
+}
+
+.icon-btn:active {
+    background-color: var(--bg-primary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 4. ANCHOR NAV (Sub-header de ancoragem rápida) */
+.anchor-nav {
+    display: flex;
+    gap: 8px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 16px;
+    overflow-x: auto;
+    position: sticky;
+    top: 60px;
+    z-index: 40;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.anchor-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.anchor-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    transition: all var(--transition-fast);
+}
+
+.anchor-link:hover, .anchor-link:active {
+    background-color: var(--color-gold-bg);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+/* 5. ÁREA DE CONTEÚDO (SCROLL VERTICAL CONTÍNUO) */
+.app-content {
+    flex: 1;
+    padding: 20px 16px 40px 16px;
+}
+
+.study-section {
+    display: block;
+    margin-bottom: 8px;
+    scroll-margin-top: 120px;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+    margin: 28px 0;
+}
+
+/* 6. CONTEÚDO DE IMAGENS CONCEITUAIS */
+.image-container {
+    margin: 16px 0 24px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.image-container.inner-card {
+    margin: 12px 0 16px 0;
+}
+
+.concept-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.image-caption {
+    display: block;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-tertiary);
+    font-style: italic;
+}
+
+/* 7. ELEMENTOS TIPOGRÁFICOS & LABELS */
+.lesson-meta {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.lesson-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.section-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* 8. CARDS DE LAYOUT */
+.card {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+/* 9. DESTAQUES DE VERSÍCULOS BÍBLICOS */
+.scripture-hero {
+    background-color: var(--color-gold-bg);
+    border-left: 4px solid var(--color-gold);
+    padding: 20px 16px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 20px;
+}
+
+.hero-verse {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.hero-ref {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: right;
+    color: var(--color-gold);
+}
+
+.verse-box {
+    background-color: var(--bg-tertiary);
+    border-left: 3px solid var(--border-color);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+}
+
+.verse-box.highlighted {
+    border-left-color: var(--color-gold);
+    background-color: var(--color-gold-bg);
+}
+
+.verse-ref {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    margin-bottom: 4px;
+}
+
+.verse-text {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* 10. LISTAS E TIMELINES */
+.bullet-list {
+    list-style: none;
+}
+
+.bullet-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.bullet-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-gold);
+    font-size: 1.2rem;
+    top: -2px;
+}
+
+/* Lista de Objetivos (Check-list Estático) */
+.bullet-list-check {
+    list-style: none;
+}
+
+.bullet-list-check li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.check-box {
+    color: var(--color-gold);
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-family: monospace;
+}
+
+/* Linha do Tempo (Atos 19) */
+.timeline {
+    position: relative;
+    padding-left: 16px;
+    border-left: 2px solid var(--border-color);
+    margin-left: 4px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-gold);
+    border: 2px solid var(--bg-secondary);
+}
+
+.timeline-ref {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    margin-bottom: 2px;
+}
+
+.timeline-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 11. LINHAS VISUAIS DE CADERNO (SUGESTÃO DE ESCRITA FÍSICA) */
+.card-static-notes {
+    margin-top: 16px;
+}
+
+.note-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 4px 0;
+}
+
+.note-lines.mini {
+    margin-top: 12px;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background-color: var(--line-color);
+}
+
+/* 12. CARDS DE ENEMY (4 INIMIGOS) */
+.card-enemy {
+    border-left: 4px solid var(--border-color);
+}
+
+.border-gold { border-left-color: var(--color-gold); }
+.border-teal { border-left-color: var(--color-teal); }
+.border-danger { border-left-color: var(--color-danger); }
+
+.enemy-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.enemy-num {
+    background-color: var(--text-primary);
+    color: var(--bg-secondary);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.enemy-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    border: none;
+    padding-bottom: 0;
+}
+
+.enemy-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.enemy-signs {
+    background-color: var(--bg-tertiary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.enemy-signs strong {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+}
+
+/* Pergunta e Anotação Estática */
+.question-box-static {
+    margin-top: 16px;
+}
+
+.question-txt {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+
+.principle-box {
+    background-color: var(--color-success-bg);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.principle-box strong {
+    color: var(--color-success);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.principle-box p {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.catechism-card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.catechism-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 4px;
+}
+
+.catechism-text {
+    font-size: 0.9rem !important;
+}
+
+/* 13. SEÇÃO DE PERGUNTAS PRÁTICAS */
+.card-questions-static {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+}
+
+.card-questions-static h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.app-question-static {
+    margin-bottom: 20px;
+}
+
+.app-question-static:last-child {
+    margin-bottom: 0;
+}
+
+.app-q-text {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+/* 14. DEVOCIONAL DIÁRIO (ESTÁTICO) */
+.devotional-list-static {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.devo-item-static {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.devo-box {
+    color: var(--text-muted);
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 1px;
+}
+
+.devo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.devo-day {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.devo-passage {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-gold);
+}
+
+.devo-theme {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* 15. RODAPÉ SIMPLES */
+.app-footer {
+    height: 50px;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    width: 100%;
+}
+
+/* 16. AJUSTES RESPONSIVOS (TELAS MAIORES / PC) */
+@media (min-width: 480px) {
+    body {
+        align-items: center;
+        background-color: var(--bg-primary);
+    }
+    
+    .app-bar, .anchor-nav, .app-content, .app-footer {
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    }
+    
+    .app-bar {
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .anchor-nav {
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .app-content {
+        background-color: var(--bg-secondary);
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .app-footer {
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+    }
+}
